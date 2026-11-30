@@ -21,6 +21,13 @@ config KSU_LSM_HOOKS
 	help
 	  Enable Linux Security Module (LSM) hooks support for
 	  KernelSU.
+config KSU_ALLOWLIST_WORKAROUND
+	bool "KernelSU Session init keyring workaround"
+	depends on KSU
+	default n
+	help
+	  Enable session keyring init workaround for problematic devices.
+	  Useful for situations where the SU allowlist is not kept after a reboot.
 
 config KSU_MANUAL_HOOK
 	bool "KernelSU manual hook (stub) (dummy)"
