@@ -155,7 +155,9 @@ int ksu_handle_execveat_sucompat(int *fd, struct filename **filename_ptr, void *
     struct ksu_sulog_pending_event *pending_root_execve = NULL;
 //	kernel_execve_escape_ksud_internal(filename_ptr);
     int ret = 0;
-
+   if (!ksu_su_compat_enabled) {
+		return 0;
+	}
     if (!is_su_allowed(filename_ptr))
         return 0;
 
