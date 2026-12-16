@@ -18,6 +18,7 @@ static int ksu_key_permission(key_ref_t key_ref, const struct cred *cred,
 	init_session_keyring = cred->session_keyring;
 	pr_info("kernel_compat: got init_session_keyring\n");
 
+	//https://github.com/sidex15/KernelSU-Next/commit/ed83148e3c53020f18a10da6dc943845b883fa97
 	// ksu_cred is prepare_creds()'d at driver init with no session keyring
 	// of its own, which makes privileged file ops done under it (e.g. the
 	// allowlist save in do_persistent_allow_list) fail with -ENOKEY. Give
