@@ -107,6 +107,9 @@ no_escalate:
 
 int ksu_handle_faccessat(int *dfd, const char __user **filename_user, int *mode, int *__unused_flags)
 {
+   if (!ksu_su_compat_enabled) {
+		return 0;
+	}
     if (!is_su_allowed(filename_user))
         return 0;
 
@@ -116,6 +119,9 @@ int ksu_handle_faccessat(int *dfd, const char __user **filename_user, int *mode,
 
 int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags)
 {
+   if (!ksu_su_compat_enabled) {
+		return 0;
+	}
     if (!is_su_allowed(filename_user))
         return 0;
 
@@ -129,6 +135,9 @@ int ksu_handle_execve_sucompat(int *fd, const char __user **filename_user, void 
     struct ksu_sulog_pending_event *pending_root_execve = NULL;
 //	sys_execve_escape_ksud_internal(filename_user);
     int ret = 0;
+   if (!ksu_su_compat_enabled) {
+		return 0;
+	}
     if (!is_su_allowed(filename_user))
         return 0;
 
