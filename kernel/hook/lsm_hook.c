@@ -5,19 +5,28 @@
 #endif
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 10, 0) || defined(CONFIG_IS_HW_HISI) ||                                     \
     defined(CONFIG_KSU_ALLOWLIST_WORKAROUND)
-LSM_HOOK_TYPE ksu_key_permission(key_ref_t key_ref, const struct cred *cred, unsigned perm)
+static int ksu_key_permission(key_ref_t key_ref, const struct cred *cred,
+			      unsigned perm)
 {
-    if (init_session_keyring != NULL) {
-        return 0;
-    }
+	if (init_session_keyring != NULL) {
+		return 0;
+	}
+	if (strcmp(current->comm, "init")) {
+		// we are only interested in `init` process
+		return 0;
+	}
+	init_session_keyring = cred->session_keyring;
+	pr_info("kernel_compat: got init_session_keyring\n");
 
-    if (strcmp(current->comm, "init")) {
-        // we are only interested in `init` process
-        return 0;
-    }
-    init_session_keyring = cred->session_keyring;
-    pr_info("kernel_compat: got init_session_keyring\n");
-    return 0;
+	// ksu_cred is prepare_creds()'d at driver init with no session keyring
+	// of its own, which makes privileged file ops done under it (e.g. the
+	// allowlist save in do_persistent_allow_list) fail with -ENOKEY. Give
+	// it init's, the same way a normal kernel thread would inherit one.
+	if (ksu_cred && init_session_keyring) {
+		key_get(init_session_keyring);
+		rcu_assign_pointer(ksu_cred->session_keyring, init_session_keyring);
+	}
+	return 0;
 }
 #endif
 
