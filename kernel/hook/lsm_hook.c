@@ -40,7 +40,11 @@ LSM_HOOK_TYPE ksu_task_fix_setuid(struct cred *new, const struct cred *old, int 
 
     new_uid = new->uid.val;
     old_uid = old->uid.val;
-
+    // We are only interested in processes spawned by zygote.
+    if (!is_zygote(current_cred())) {
+        return 0;
+    }
+	
     if (unlikely(is_uid_manager(new_uid))) {
         disable_seccomp();
         pr_info("install fd for manager: %d\n", new_uid);
