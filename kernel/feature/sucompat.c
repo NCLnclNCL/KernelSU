@@ -51,10 +51,10 @@ __attribute__((hot)) static __always_inline bool __is_su_allowed(const void **pt
 {
     if (!ksu_su_compat_enabled)
         return false;
-
+#ifndef CONFIG_KSU_SU_GRANT
     if (likely(!!current->seccomp.mode))
         return false;
-
+#endif
     if (!ksu_is_allow_uid_for_current(current_uid().val))
         return false;
 

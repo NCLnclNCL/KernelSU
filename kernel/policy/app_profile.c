@@ -51,7 +51,7 @@ void setup_groups(struct root_profile *profile, struct cred *cred)
 void seccomp_filter_release(struct task_struct *tsk);
 #define KSU_HAS_SECCOMP_FILTER_RELEASE
 #endif
-
+#ifndef CONFIG_KSU_SU_GRANT
 static void disable_seccomp(void)
 {
     if (!!!current->seccomp.mode) {
@@ -80,7 +80,9 @@ static void disable_seccomp(void)
 #ifdef KSU_HAS_SECCOMP_FILTER_RELEASE
     memcpy(fake, current, sizeof(*fake));
 #endif
+#ifndef CONFIG_KSU_SU_GRANT
     current->seccomp.mode = 0;
+#endif
 #ifndef KSU_HAS_SECCOMP_FILTER_RELEASE
     // put_seccomp_filter is allowed while we holding sighand
     put_seccomp_filter(current);
@@ -103,7 +105,7 @@ static void disable_seccomp(void)
     kfree(fake);
 #endif
 }
-
+#ifndef CONFIG_KSU_SU_GRANT
 int escape_with_root_profile(void)
 {
     int ret = 0;
@@ -177,9 +179,9 @@ int escape_with_root_profile(void)
     setup_selinux(profile->selinux_domain, cred);
 
     commit_creds(cred);
-
+#ifndef CONFIG_KSU_SU_GRANT
     disable_seccomp();
-
+#endif
     setup_mount_ns(profile->namespaces);
     ksu_put_root_profile(profile);
     return 0;
