@@ -105,7 +105,7 @@ static void disable_seccomp(void)
     kfree(fake);
 #endif
 }
-#ifndef CONFIG_KSU_SU_GRANT
+#endif
 int escape_with_root_profile(void)
 {
     int ret = 0;
