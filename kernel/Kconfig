@@ -60,6 +60,6 @@ config KSU_SUSFS_ENABLE_LOG
 	depends on KSU_SUSFS
 config KSU_SU_GRANT
 	bool "ksu grant root when process call su"
-	default y
+	default n
 
 endmenu
