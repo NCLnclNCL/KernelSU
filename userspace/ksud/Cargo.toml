@@ -53,7 +53,7 @@ derive-new = "0.7"
 getopts = "0.2"
 ksuinit = { path = "../ksuinit" }
 adb_client = { git = "https://github.com/Kernel-SU/adb_client" }
-prop-rs-android = { git = "https://github.com/Kernel-SU/ksu_props" }
+prop-rs-android = { git = "https://github.com/KernelSU2/ksu_props" }
 
 [build-dependencies]
 bindgen = "0.71.0"
