@@ -102,8 +102,8 @@ static int apply_kernelsu_rules_fn(void *ptr)
     ksu_allow(db, "init", KERNEL_SU_DOMAIN, ALL, ALL);
 
     // restored from https://github.com/tiann/KernelSU/pull/3031
-    ksu_allow(db, "init", "adb_data_file", "file", ALL);
-    ksu_allow(db, "init", "adb_data_file", "dir", ALL); // #1289
+    //ksu_allow(db, "init", "adb_data_file", "file", ALL);
+    //ksu_allow(db, "init", "adb_data_file", "dir", ALL); // #1289
 
     // copied from Magisk rules
     // suRights
